@@ -42,7 +42,6 @@ class _TracingScreenState extends State<TracingScreen>
   int _starsEarned = 0;
   bool _showGuide = true;
   Size _canvasSize = const Size(300, 300);
-  TracingResult? _lastResult;
 
   @override
   void initState() {
@@ -102,7 +101,6 @@ class _TracingScreenState extends State<TracingScreen>
       _isCompleted = false;
       _starsEarned = 0;
       _showGuide = true;
-      _lastResult = null;
     });
   }
 
@@ -140,7 +138,6 @@ class _TracingScreenState extends State<TracingScreen>
 
     setState(() {
       _isEvaluating = false;
-      _lastResult = result;
       _starsEarned = result.stars;
       _isCompleted = result.isPassed;
     });
@@ -443,7 +440,6 @@ class _TracingScreenState extends State<TracingScreen>
         _isCompleted = false;
         _starsEarned = 0;
         _showGuide = true;
-        _lastResult = null;
       });
     }
   }
@@ -457,7 +453,6 @@ class _TracingScreenState extends State<TracingScreen>
         _isCompleted = false;
         _starsEarned = 0;
         _showGuide = true;
-        _lastResult = null;
       });
     }
   }
@@ -551,13 +546,21 @@ class _TracingScreenState extends State<TracingScreen>
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  _currentChar.transliteration,
-                  style: const TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.textPrimary,
-                  ),
+                Row(
+                  children: [
+                    Text(
+                      _currentChar.transliteration,
+                      style: const TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.w800,
+                        color: AppColors.textPrimary,
+                      ),
+                    ),
+                    if (_starsEarned > 0) ...[
+                      const SizedBox(width: 8),
+                      StarRatingDisplay(stars: _starsEarned, size: 16),
+                    ],
+                  ],
                 ),
                 const SizedBox(height: 2),
                 Text(
